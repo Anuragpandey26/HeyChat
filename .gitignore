@@ -1,0 +1,5 @@
+
+# Agentway Configuration
+.agents/
+.claude/
+skills-lock.json

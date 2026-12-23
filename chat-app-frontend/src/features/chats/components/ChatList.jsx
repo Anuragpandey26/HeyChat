@@ -100,105 +100,109 @@ export const ChatList = () => {
   };
 
   return (
-    <div className="w-80 h-full bg-slate-900/40 border-r border-slate-800/80 flex flex-col backdrop-blur-md">
+    <div className="w-[340px] shrink-0 h-full bg-[#111b21] border-r border-[#222d34] flex flex-col z-20">
       {/* Sidebar Header */}
       {activeView === 'users' ? (
-        <div className="p-4 flex items-center justify-between border-b border-slate-800">
+        <div className="px-4 h-[60px] flex items-center justify-between bg-[#202c33]">
           <button
             onClick={() => {
               setActiveView('chats');
               setSearchQuery('');
             }}
-            className="p-1.5 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-slate-200 transition-colors flex items-center justify-center"
+            className="p-2 hover:bg-[#2a3942] rounded-full text-[#aebac1] hover:text-[#e9edef] transition-colors flex items-center justify-center"
             title="Back to Chats"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <span className="font-bold text-sm text-slate-100 tracking-tight">Users Directory</span>
+          <span className="font-semibold text-[15px] text-[#e9edef] font-display">Users Directory</span>
           <button
             onClick={fetchAllUsers}
-            className="p-1.5 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-slate-200 transition-colors flex items-center justify-center"
+            className="p-2 hover:bg-[#2a3942] rounded-full text-[#aebac1] hover:text-[#e9edef] transition-colors flex items-center justify-center"
             title="Refresh Status"
           >
             <RefreshCw className="h-4 w-4" />
           </button>
         </div>
       ) : activeView === 'notifications' ? (
-        <div className="p-4 flex items-center justify-between border-b border-slate-800">
+        <div className="px-4 h-[60px] flex items-center justify-between bg-[#202c33]">
           <button
             onClick={() => {
               setActiveView('chats');
               setSearchQuery('');
             }}
-            className="p-1.5 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-slate-200 transition-colors flex items-center justify-center"
+            className="p-2 hover:bg-[#2a3942] rounded-full text-[#aebac1] hover:text-[#e9edef] transition-colors flex items-center justify-center"
             title="Back to Chats"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <span className="font-bold text-sm text-slate-100 tracking-tight">Notifications</span>
+          <span className="font-semibold text-[15px] text-[#e9edef] font-display">Notifications</span>
           {notifications.length > 0 ? (
             <button
               onClick={clearNotifications}
-              className="p-1.5 hover:bg-red-950/20 rounded-lg text-red-400 hover:text-red-350 transition-colors flex items-center justify-center animate-fade-in"
+              className="p-2 hover:bg-rose-500/15 rounded-full text-rose-400 hover:text-rose-300 transition-colors flex items-center justify-center"
               title="Clear All Notifications"
             >
               <Trash2 className="h-4 w-4" />
             </button>
           ) : (
-            <div className="w-8 h-8" />
+            <div className="w-9 h-9" />
           )}
         </div>
       ) : (
-        <div className="p-4 flex items-center justify-between border-b border-slate-800">
-          <div className="flex items-center gap-2">
-            <img src="/logo.png" alt="logo" className="h-5 w-5 object-contain rounded-md" />
-            <span className="font-bold text-sm text-slate-100 tracking-tight">heyChat</span>
+        <div className="px-4 h-[60px] flex items-center justify-between bg-[#202c33]">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg overflow-hidden">
+              <img src="/logo.png" alt="heyChat logo" className="w-full h-full object-cover scale-[1.03]" />
+            </div>
+            <span className="font-bold text-[18px] text-[#e9edef] tracking-tight font-display">
+              hey<span className="text-[#00a884]">Chat</span>
+            </span>
           </div>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-0.5">
             <button
               onClick={() => {
                 setActiveView('users');
                 setSearchQuery('');
               }}
-              className="p-1.5 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-slate-200 transition-colors relative"
+              className="p-2 hover:bg-[#2a3942] rounded-full text-[#aebac1] hover:text-[#e9edef] transition-colors relative"
               title="Users Directory"
             >
-              <Users className="h-5 w-5" />
+              <Users className="h-[19px] w-[19px]" />
             </button>
             <button
               onClick={() => {
                 setActiveView('notifications');
                 setSearchQuery('');
               }}
-              className="p-1.5 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-slate-200 transition-colors relative"
+              className="p-2 hover:bg-[#2a3942] rounded-full text-[#aebac1] hover:text-[#e9edef] transition-colors relative"
               title="Notification Center"
             >
-              <Bell className="h-5 w-5" />
+              <Bell className="h-[19px] w-[19px]" />
               {notifications.length > 0 && (
-                <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full ring-2 ring-slate-900" />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#00a884] rounded-full ring-2 ring-[#202c33]" />
               )}
             </button>
             <button
               onClick={() => setIsModalOpen(true)}
-              className="p-1.5 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-slate-200 transition-colors"
+              className="p-2 hover:bg-[#2a3942] rounded-full text-[#aebac1] hover:text-[#e9edef] transition-colors"
               title="New Conversation"
             >
-              <MessageSquarePlus className="h-5 w-5" />
+              <MessageSquarePlus className="h-[19px] w-[19px]" />
             </button>
           </div>
         </div>
       )}
 
-      {/* Search Filter */}
+      {/* Search Filter — Soft WhatsApp-style pill input */}
       {activeView !== 'notifications' && (
-        <div className="p-3">
+        <div className="px-3 py-2 bg-[#111b21] border-b border-[#222d34]/70">
           <div className="relative">
-            <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-slate-500" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8696a0]" />
             <input
-              placeholder={activeView === 'users' ? "Search users by name..." : "Search active chats..."}
+              placeholder={activeView === 'users' ? "Search users..." : "Search or start new chat"}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 bg-slate-950/60 border border-slate-800 rounded-lg text-slate-100 text-xs placeholder:text-slate-500 focus:outline-none focus:border-brand-500/80 transition-colors"
+              className="w-full pl-10 pr-4 py-2 bg-[#202c33] rounded-full text-[#e9edef] text-[13px] placeholder:text-[#8696a0] focus:outline-none focus:ring-1 focus:ring-[#00a884]/50 transition-all border-none"
             />
           </div>
         </div>
@@ -323,39 +327,40 @@ export const ChatList = () => {
         )}
       </div>
 
-      {/* User Footer profile bar */}
-      <div className="p-3.5 border-t border-slate-800 flex items-center justify-between bg-slate-950/20">
+      {/* User Footer profile bar — Discord-style bottom dock */}
+      <div className="px-3.5 py-2.5 flex items-center justify-between bg-[#202c33]">
         <div
           onClick={() => navigate('/profile')}
-          className="flex items-center gap-2.5 cursor-pointer max-w-[60%]"
+          className="flex items-center gap-2.5 cursor-pointer max-w-[68%] group rounded-lg p-1 -ml-1 hover:bg-[#2a3942]/80 transition-colors"
         >
-          <div className="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold text-slate-300 border border-slate-750 flex-shrink-0 overflow-hidden relative group shadow-inner">
+          <div className="w-9 h-9 rounded-full bg-[#2a3942] flex items-center justify-center text-xs font-semibold text-[#e9edef] flex-shrink-0 overflow-hidden relative">
             {currentUser?.profilePictureUrl ? (
-              <img src={currentUser.profilePictureUrl} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+              <img src={currentUser.profilePictureUrl} alt="" className="w-full h-full object-cover" />
             ) : (
               currentUser?.fullName?.[0].toUpperCase() || '?'
             )}
+            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-[#00a884] rounded-full ring-2 ring-[#202c33]" />
           </div>
-          <div className="min-w-0">
-            <h5 className="text-xs font-semibold text-slate-200 truncate">{currentUser?.fullName}</h5>
-            <p className="text-[10px] text-slate-500 truncate">@{currentUser?.username}</p>
+          <div className="min-w-0 text-left">
+            <h5 className="text-[13px] font-semibold text-[#e9edef] truncate leading-tight">{currentUser?.fullName}</h5>
+            <p className="text-[11px] text-[#8696a0] truncate mt-0.5">@{currentUser?.username}</p>
           </div>
         </div>
 
-        <div className="flex gap-1">
+        <div className="flex gap-0.5">
           <button
             onClick={() => navigate('/profile')}
-            className="p-1.5 hover:bg-slate-850 rounded-lg text-slate-400 hover:text-slate-200 transition-colors"
+            className="p-2 hover:bg-[#2a3942] rounded-full text-[#aebac1] hover:text-[#e9edef] transition-colors"
             title="Settings"
           >
-            <Settings className="h-4 w-4" />
+            <Settings className="h-[18px] w-[18px]" />
           </button>
           <button
             onClick={handleLogout}
-            className="p-1.5 hover:bg-red-950/20 rounded-lg text-slate-400 hover:text-red-400 transition-colors"
+            className="p-2 hover:bg-[#2a3942] rounded-full text-[#aebac1] hover:text-rose-400 transition-colors"
             title="Logout"
           >
-            <LogOut className="h-4 w-4" />
+            <LogOut className="h-[18px] w-[18px]" />
           </button>
         </div>
       </div>

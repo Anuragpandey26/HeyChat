@@ -109,11 +109,11 @@ export const NotificationProvider = ({ children }) => {
           <div
             key={toast.id}
             onClick={() => handleToastClick(toast)}
-            className="w-full bg-slate-900/95 border border-slate-800 rounded-2xl p-4 shadow-2xl flex items-start gap-3 pointer-events-auto cursor-pointer hover:bg-slate-800 hover:border-slate-700 transition-all backdrop-blur-md animate-slide-up duration-300 text-left"
+            className="w-full bg-[#202c33] border border-[#2a3942] rounded-2xl p-3.5 shadow-[0_12px_30px_rgba(0,0,0,0.45)] flex items-start gap-3 pointer-events-auto cursor-pointer hover:bg-[#2a3942] transition-colors animate-slide-up text-left"
           >
             {/* Sender Image or Default Icon */}
             {toast.type === 'GROUP_ADD' ? (
-              <div className="w-10 h-10 rounded-full bg-indigo-950/60 border border-indigo-900/40 flex items-center justify-center text-indigo-400 flex-shrink-0">
+              <div className="w-10 h-10 rounded-full bg-[#005c4b] flex items-center justify-center text-[#d9fdd3] flex-shrink-0">
                 <Users className="h-5 w-5" />
               </div>
             ) : toast.sender?.profilePictureUrl ? (

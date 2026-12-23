@@ -114,17 +114,22 @@ export const ChatWindow = () => {
 
   if (!activeChatId || !activeChat) {
     return (
-      <div className="flex-1 h-full bg-transparent flex flex-col items-center justify-center text-center p-6 select-none relative overflow-hidden">
-        {/* Decorative Gradients */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-brand-500/5 rounded-full blur-[120px] pointer-events-none animate-pulse" />
-        
-        <div className="p-5.5 bg-slate-900/35 border border-white/5 rounded-[24px] mb-5 shadow-2xl backdrop-blur-xl relative z-10 transition-all duration-300 hover:border-white/10 hover:shadow-brand-500/5">
-          <Users className="h-12 w-12 text-brand-500 filter drop-shadow-[0_0_10px_rgba(59,130,246,0.4)] animate-presence-pulse" />
+      <div className="flex-1 h-full bg-[#222e35]/40 flex flex-col items-center justify-center text-center p-6 select-none relative">
+        <div className="flex flex-col items-center max-w-sm">
+          <div className="w-16 h-16 rounded-2xl overflow-hidden mb-5">
+            <img src="/logo.png" alt="heyChat" className="w-full h-full object-cover scale-[1.03]" />
+          </div>
+          <h3 className="text-2xl font-medium text-[#e9edef] tracking-tight font-display">
+            hey<span className="text-[#00a884]">Chat</span>
+          </h3>
+          <p className="text-[13px] text-[#8696a0] mt-2.5 leading-relaxed">
+            Send and receive messages seamlessly. Select a conversation on the left or start a new chat to begin.
+          </p>
+          <div className="mt-6 inline-flex items-center gap-1.5 text-[11px] text-[#667781]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00a884]" />
+            End-to-end encrypted
+          </div>
         </div>
-        <h3 className="text-lg font-black bg-gradient-to-r from-slate-50 via-slate-100 to-slate-300 bg-clip-text text-transparent tracking-tight relative z-10">No Conversation Open</h3>
-        <p className="text-xs text-slate-500 max-w-xs mt-2.5 leading-relaxed relative z-10 font-medium">
-          Select an active chat from the sidebar or search for users in the directory to start secure end-to-end encrypted messaging.
-        </p>
       </div>
     );
   }
@@ -276,35 +281,43 @@ export const ChatWindow = () => {
       <div className="flex-1 flex flex-col h-full border-r border-slate-900/40">
         
         {/* Header */}
-        <div className="p-3.5 bg-slate-900/40 border-b border-slate-800/80 flex items-center justify-between select-none backdrop-blur-md">
+        <div className="px-4 h-[60px] bg-[#202c33] border-b border-[#222d34] flex items-center justify-between select-none z-10">
           <div
             onClick={() => setShowInfo(!showInfo)}
-            className="flex items-center gap-3 cursor-pointer hover:opacity-85 transition-opacity"
+            className="flex items-center gap-3 cursor-pointer"
           >
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 selectChat(null);
               }}
-              className="md:hidden p-2 bg-slate-950/40 border border-slate-850 hover:bg-slate-800 hover:text-white rounded-xl transition-all"
+              className="md:hidden p-2 hover:bg-[#2a3942] rounded-full text-[#aebac1] hover:text-[#e9edef] transition-colors"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
-            <div className="flex flex-col">
-              <h4 className="text-sm font-bold text-slate-100 flex items-center gap-2">
+            <div className="relative flex-shrink-0">
+              {(isGroup ? activeChat.groupDetails?.groupPhotoUrl : activeChat.recipient?.profilePictureUrl) ? (
+                <img
+                  src={isGroup ? activeChat.groupDetails?.groupPhotoUrl : activeChat.recipient?.profilePictureUrl}
+                  alt={name}
+                  className="w-10 h-10 rounded-full object-cover"
+                />
+              ) : (
+                <div className="w-10 h-10 rounded-full bg-[#2a3942] flex items-center justify-center text-sm font-semibold text-[#e9edef]">
+                  {isGroup ? <Users className="h-4 w-4 text-[#aebac1]" /> : name?.[0]?.toUpperCase()}
+                </div>
+              )}
+              {!isGroup && isOnline && (
+                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#00a884] ring-2 ring-[#202c33]" />
+              )}
+            </div>
+            <div className="flex flex-col text-left">
+              <h4 className="text-[15px] font-medium text-[#e9edef] flex items-center gap-2 leading-tight">
                 {name}
-                {!isGroup && (
-                  <span
-                    className={cn(
-                      "w-2 h-2 rounded-full ring-2 ring-slate-950",
-                      isOnline ? "bg-green-500 animate-presence-pulse glow-green" : "bg-slate-650"
-                    )}
-                  />
-                )}
               </h4>
               <p className={cn(
-                "text-[10px] font-semibold mt-0.5 transition-colors",
-                displayTypingText ? "text-emerald-400 animate-pulse font-bold" : "text-slate-500"
+                'text-[12px] mt-0.5 transition-colors leading-none',
+                displayTypingText ? 'text-[#00a884] font-medium' : 'text-[#8696a0]'
               )}>
                 {isGroup
                   ? (displayTypingText || `${activeChat.participantsCount || 0} participants`)
@@ -316,17 +329,17 @@ export const ChatWindow = () => {
           <button
             onClick={() => setShowInfo(!showInfo)}
             className={cn(
-              "p-2.5 bg-slate-950/40 border border-slate-850 hover:bg-slate-800 hover:text-white rounded-xl transition-all shadow-sm",
-              showInfo && "bg-slate-800 text-white"
+              'p-2 hover:bg-[#2a3942] rounded-full text-[#aebac1] hover:text-[#e9edef] transition-colors',
+              showInfo && 'bg-[#2a3942] text-[#00a884]'
             )}
             title="Chat Info"
           >
-            <Users className="h-4 w-4 text-slate-400" />
+            <Users className="h-5 w-5" />
           </button>
         </div>
 
         {/* Messages feed container */}
-        <div className="flex-1 overflow-y-auto p-4 flex flex-col">
+        <div className="flex-1 overflow-y-auto px-5 py-4 flex flex-col">
           {isLoading && messages.length === 0 ? (
             <div className="m-auto flex items-center justify-center gap-2">
               <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-brand-500"></div>
@@ -378,12 +391,12 @@ export const ChatWindow = () => {
 
       {/* Slide-out Sidebar Info Panel */}
       {showInfo && (
-        <div className="w-80 h-full bg-slate-900/40 border-l border-slate-800/80 flex flex-col overflow-y-auto animate-fade-in backdrop-blur-md">
-          <div className="p-4 border-b border-slate-850 flex items-center justify-between">
-            <h4 className="text-sm font-bold text-slate-200">Chat Information</h4>
+        <div className="w-80 h-full bg-[#111b21] border-l border-[#222d34] flex flex-col overflow-y-auto animate-fade-in">
+          <div className="px-4 h-[60px] bg-[#202c33] border-b border-[#222d34] flex items-center justify-between shrink-0">
+            <h4 className="text-[15px] font-medium text-[#e9edef]">Chat info</h4>
             <button
               onClick={() => setShowInfo(false)}
-              className="text-xs text-slate-500 hover:text-slate-300 font-semibold"
+              className="text-xs text-[#aebac1] hover:text-[#e9edef] font-medium px-2.5 py-1 rounded-full hover:bg-[#2a3942] transition-colors"
             >
               Close
             </button>

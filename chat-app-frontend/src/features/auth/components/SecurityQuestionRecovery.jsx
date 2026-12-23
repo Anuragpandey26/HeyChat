@@ -132,10 +132,10 @@ export const SecurityQuestionRecovery = ({ onCancel }) => {
   }
 
   return (
-    <div className="flex flex-col gap-4.5">
-      <div className="flex flex-col gap-1.5 text-center mb-3">
-        <h2 className="text-2xl font-black bg-gradient-to-r from-slate-50 via-slate-100 to-slate-300 bg-clip-text text-transparent tracking-tight">Reset Password</h2>
-        <p className="text-slate-400 text-xs font-medium">
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-1 text-center mb-1">
+        <h2 className="text-xl font-bold text-white tracking-tight">Reset Password</h2>
+        <p className="text-slate-400 text-xs">
           {step === 1 ? 'Verify your security question answer' : 'Choose your new account password'}
         </p>
       </div>
@@ -191,12 +191,12 @@ export const SecurityQuestionRecovery = ({ onCancel }) => {
         </form>
       )}
 
-      <div className="text-center text-xs text-slate-500 font-medium">
+      <div className="text-center text-xs text-slate-400 font-medium">
         Remembered your password?{' '}
         <button
           type="button"
           onClick={onCancel}
-          className="text-brand-400 hover:text-brand-350 font-bold hover:underline"
+          className="text-[#00a884] hover:text-[#25d366] font-medium hover:underline transition-colors"
         >
           Back to Login
         </button>

@@ -93,10 +93,10 @@ export const RegisterForm = ({ onToggleForm }) => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4.5">
-      <div className="flex flex-col gap-1.5 text-center mb-3">
-        <h2 className="text-2xl font-black bg-gradient-to-r from-slate-50 via-slate-100 to-slate-300 bg-clip-text text-transparent tracking-tight">Create Account</h2>
-        <p className="text-slate-400 text-xs font-medium">Register to begin chatting securely</p>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+      <div className="flex flex-col gap-1 text-center mb-1">
+        <h2 className="text-xl font-bold text-white tracking-tight">Create your account</h2>
+        <p className="text-slate-400 text-xs">Set up your profile to start chatting securely</p>
       </div>
 
       {(localError || error) && (
@@ -142,17 +142,17 @@ export const RegisterForm = ({ onToggleForm }) => {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label className="text-xs font-semibold text-slate-400 select-none uppercase tracking-wider">
+        <label className="text-[11px] font-semibold text-slate-400 select-none uppercase tracking-wider text-left">
           Security Question (For Recovery)*
         </label>
         <select
           value={securityQuestion}
           onChange={(e) => setSecurityQuestion(e.target.value)}
           disabled={isSubmitting}
-          className="w-full px-4 py-3 bg-slate-950/50 backdrop-blur-sm border border-slate-800 rounded-xl text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] cursor-pointer"
+          className="w-full px-3.5 py-2.5 bg-[#2a3942] border border-transparent rounded-xl text-[#e9edef] text-sm focus:outline-none focus:ring-2 focus:ring-[#00a884]/35 transition-all cursor-pointer"
         >
           {QUESTIONS.map((q, idx) => (
-            <option key={idx} value={q} className="bg-slate-900 text-slate-100">
+            <option key={idx} value={q} className="bg-[#202c33] text-[#e9edef]">
               {q}
             </option>
           ))}
@@ -188,12 +188,12 @@ export const RegisterForm = ({ onToggleForm }) => {
         <UserPlus className="h-4 w-4 mr-2" /> Register Account
       </Button>
 
-      <div className="text-center text-xs text-slate-500 font-medium">
+      <div className="text-center text-xs text-slate-400 font-medium">
         Already have an account?{' '}
         <button
           type="button"
           onClick={onToggleForm}
-          className="text-brand-400 hover:text-brand-350 font-bold hover:underline"
+          className="text-[#00a884] hover:text-[#25d366] font-medium hover:underline transition-colors"
         >
           Log In
         </button>

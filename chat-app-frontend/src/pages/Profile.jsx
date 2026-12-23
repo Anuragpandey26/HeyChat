@@ -145,22 +145,18 @@ export default function Profile() {
   const mediaCount = gallery.images.length + gallery.videos.length + gallery.docs.length;
 
   return (
-    <div className="min-h-screen bg-[#030014] text-slate-100 flex items-center justify-center p-4 select-none relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-500/10 rounded-full blur-[120px] pointer-events-none animate-pulse" style={{ animationDuration: '8s' }} />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-[120px] pointer-events-none animate-pulse" style={{ animationDuration: '12s' }} />
-      
-      <div className="w-full max-w-md bg-slate-900/35 border border-white/5 rounded-[28px] shadow-2xl p-8 backdrop-blur-2xl relative z-10 transition-all duration-500 hover:border-white/10">
+    <div className="min-h-screen auth-canvas-bg text-[#e9edef] flex items-center justify-center p-4">
+      <div className="w-full max-w-md bg-[#182229] rounded-2xl p-7 sm:p-8 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.5)] border border-[#222d34]">
         
         {/* Header */}
-        <div className="flex items-center gap-3 mb-6 border-b border-slate-800/80 pb-4">
+        <div className="flex items-center gap-3 mb-6 border-b border-white/[0.06] pb-4">
           <button
             onClick={() => navigate('/')}
-            className="p-2 bg-slate-950/40 border border-slate-850 hover:bg-slate-800 hover:text-white rounded-xl transition-all"
+            className="p-2 bg-white/[0.03] border border-white/[0.08] hover:bg-white/[0.08] hover:text-white rounded-xl transition-all"
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
-          <h2 className="text-sm font-bold text-slate-100 uppercase tracking-wider">
+          <h2 className="text-sm font-bold text-slate-100 tracking-tight font-display">
             {isSelf ? 'Profile Settings' : 'User Profile'}
           </h2>
         </div>
@@ -190,7 +186,7 @@ export default function Profile() {
                     className="w-24 h-24 rounded-full object-cover border-2 border-slate-800 group-hover:opacity-75 transition-opacity"
                   />
                 ) : (
-                  <div className="w-24 h-24 rounded-full bg-slate-800 border-2 border-slate-700 flex items-center justify-center text-xl font-bold text-slate-355 group-hover:opacity-75 transition-opacity shadow-inner">
+                  <div className="w-24 h-24 rounded-full bg-[#2a3942] flex items-center justify-center text-xl font-semibold text-[#e9edef] group-hover:opacity-85 transition-opacity">
                     {initials}
                   </div>
                 )}
@@ -199,7 +195,7 @@ export default function Profile() {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={avatarUploading}
-                  className="absolute bottom-0 right-0 p-2 bg-brand-600 hover:bg-brand-700 text-white rounded-full border-2 border-slate-900 shadow-md transition-colors"
+                  className="absolute bottom-0 right-0 p-2 bg-[#00a884] hover:bg-[#02ba92] text-[#0b141a] rounded-full border-2 border-[#182229] transition-colors"
                   title="Upload Avatar"
                 >
                   <Camera className="h-3.5 w-3.5" />

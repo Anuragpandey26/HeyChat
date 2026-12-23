@@ -133,17 +133,15 @@ export default function GroupInvite() {
 
   // Rendering Normal Group Invite Preview
   return (
-    <div className="min-h-screen bg-[#030014] text-slate-100 flex flex-col items-center justify-center p-4 relative overflow-hidden select-none">
-      {/* Decorative Gradients */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-500/10 rounded-full blur-[120px] pointer-events-none animate-pulse" style={{ animationDuration: '8s' }} />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-[120px] pointer-events-none animate-pulse" style={{ animationDuration: '12s' }} />
-
-      <div className="w-full max-w-md glass-panel rounded-[28px] p-8 shadow-2xl relative z-10 transition-all duration-500 hover:border-white/10 flex flex-col">
+    <div className="min-h-screen auth-canvas-bg text-[#e9edef] flex flex-col items-center justify-center p-4">
+      <div className="w-full max-w-md bg-[#182229] border border-[#222d34] rounded-2xl p-7 sm:p-8 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.5)] flex flex-col">
         {/* Brand header */}
-        <div className="flex items-center justify-center gap-2 mb-6">
-          <img src="/logo.png" alt="logo" className="h-5 w-5 object-contain rounded-md" />
-          <span className="text-sm font-bold tracking-tight text-slate-300 font-sans">
-            heyChat Group Invite
+        <div className="flex items-center justify-center gap-2.5 mb-6">
+          <div className="w-7 h-7 rounded-lg overflow-hidden">
+            <img src="/logo.png" alt="heyChat logo" className="w-full h-full object-cover scale-[1.03]" />
+          </div>
+          <span className="text-sm font-semibold text-[#d1d7db] font-display">
+            hey<span className="text-[#00a884]">Chat</span> Group Invite
           </span>
         </div>
 

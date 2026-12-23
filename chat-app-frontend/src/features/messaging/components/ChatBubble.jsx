@@ -348,17 +348,17 @@ export const ChatBubble = ({ message, chatType, isGroupAdmin = false, recipientP
         </span>
       )}
 
-      {/* Main bubble */}
+      {/* Main bubble — classic calm WhatsApp Dark styling */}
       <div
         className={cn(
-          "px-4 py-2.5 rounded-2xl relative shadow-md transition-all duration-200",
+          'px-3.5 py-2 rounded-2xl relative shadow-[0_1px_2px_rgba(0,0,0,0.22)] transition-colors duration-150',
           isSelf
-            ? "bg-gradient-to-br from-brand-500 to-indigo-600 text-white rounded-tr-none border border-brand-400/10 shadow-[0_4px_16px_rgba(37,99,235,0.18)]"
+            ? 'bg-[#005c4b] text-[#e9edef] rounded-tr-sm'
             : cn(
-                "rounded-tl-none border",
+                'rounded-tl-sm',
                 isMentioned
-                  ? "bg-amber-950/15 text-amber-100 border-amber-500/30 shadow-[0_0_16px_rgba(245,158,11,0.12)] backdrop-blur-md"
-                  : "bg-slate-900/35 text-slate-100 border-white/5 backdrop-blur-md hover:border-white/10 shadow-[0_4px_16px_rgba(0,0,0,0.15)]"
+                  ? 'bg-[#3b3523] text-[#f5ecd0] ring-1 ring-amber-400/35'
+                  : 'bg-[#202c33] text-[#e9edef]'
               )
         )}
       >
@@ -565,11 +565,11 @@ export const ChatBubble = ({ message, chatType, isGroupAdmin = false, recipientP
           {isSelf && (
             <span className="flex items-center select-none">
               {receiptStatus === 'SEEN' ? (
-                <CheckCheck className="h-3.5 w-3.5 text-blue-400" />
+                <CheckCheck className="h-3.5 w-3.5 text-[#53bdeb]" />
               ) : receiptStatus === 'DELIVERED' ? (
-                <CheckCheck className="h-3.5 w-3.5 text-slate-400" />
+                <CheckCheck className="h-3.5 w-3.5 text-[#8696a0]" />
               ) : (
-                <Check className="h-3.5 w-3.5 text-slate-400" />
+                <Check className="h-3.5 w-3.5 text-[#8696a0]" />
               )}
             </span>
           )}
@@ -579,14 +579,14 @@ export const ChatBubble = ({ message, chatType, isGroupAdmin = false, recipientP
         {message.reactions && message.reactions.length > 0 && (
           <div
             className={cn(
-              "absolute -bottom-2 flex gap-0.5 bg-slate-900 border border-slate-800 rounded-full px-1.5 py-0.5 shadow-md",
-              isSelf ? "right-2" : "left-2"
+              'absolute -bottom-2.5 flex gap-0.5 bg-[#202c33] border border-[#2a3942] rounded-full px-1.5 py-0.5 shadow-sm',
+              isSelf ? 'right-2' : 'left-2'
             )}
           >
             {message.reactions.map((r, idx) => (
               <span
                 key={idx}
-                className="text-xs"
+                className="text-xs leading-none"
                 title={`Reaction by user ${r.userId}`}
               >
                 {r.emoji}

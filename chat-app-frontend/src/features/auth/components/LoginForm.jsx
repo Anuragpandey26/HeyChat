@@ -35,10 +35,10 @@ export const LoginForm = ({ onToggleForm, onToggleRecovery }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4.5">
-      <div className="flex flex-col gap-1.5 text-center mb-5">
-        <h2 className="text-2xl font-black bg-gradient-to-r from-slate-50 via-slate-100 to-slate-300 bg-clip-text text-transparent tracking-tight">Welcome Back</h2>
-        <p className="text-slate-400 text-xs font-medium">Enter your credentials to log into your account</p>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <div className="flex flex-col gap-1 text-center mb-2">
+        <h2 className="text-xl font-bold text-white tracking-tight">Welcome back</h2>
+        <p className="text-slate-400 text-xs">Sign in to continue your private conversations</p>
       </div>
 
       {(localError || error) && (
@@ -66,13 +66,13 @@ export const LoginForm = ({ onToggleForm, onToggleRecovery }) => {
           disabled={isSubmitting}
         />
         <div className="flex justify-end mt-1.5">
-          <button
-            type="button"
-            onClick={onToggleRecovery}
-            className="text-xs text-brand-400 hover:text-brand-350 hover:underline transition-colors font-bold"
-          >
-            Forgot Password?
-          </button>
+        <button
+          type="button"
+          onClick={onToggleRecovery}
+          className="text-xs text-[#00a884] hover:text-[#25d366] hover:underline transition-colors font-medium"
+        >
+          Forgot Password?
+        </button>
         </div>
       </div>
 
@@ -80,12 +80,12 @@ export const LoginForm = ({ onToggleForm, onToggleRecovery }) => {
         <LogIn className="h-4 w-4 mr-2" /> Log In
       </Button>
 
-      <div className="text-center text-xs text-slate-500 mt-2 font-medium">
+      <div className="text-center text-xs text-slate-400 mt-1 font-medium">
         Don't have an account?{' '}
         <button
           type="button"
           onClick={onToggleForm}
-          className="text-brand-400 hover:text-brand-350 font-bold hover:underline"
+          className="text-[#00a884] hover:text-[#25d366] font-medium hover:underline transition-colors"
         >
           Create an Account
         </button>

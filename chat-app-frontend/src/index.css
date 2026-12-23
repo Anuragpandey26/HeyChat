@@ -3,74 +3,82 @@
 @tailwind utilities;
 
 @layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
   body {
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    @apply bg-[#030014] text-slate-100 antialiased selection:bg-brand-500/35 selection:text-white;
-    /* Immersive, premium radial space-gradient with animated glowing orbs */
-    background: radial-gradient(circle at 50% -20%, rgba(120, 119, 198, 0.18), transparent 75%),
-                radial-gradient(circle at 0% 100%, rgba(139, 92, 246, 0.04), transparent 50%),
-                radial-gradient(circle at 100% 0%, rgba(59, 130, 246, 0.04), transparent 50%),
-                #030014;
-    background-attachment: fixed;
+    font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    @apply bg-[#0b141a] text-[#e9edef] antialiased selection:bg-[#00a884]/30 selection:text-white;
   }
 }
 
-/* Premium micro-scrollbar design */
+/* Soft WhatsApp-style dark chat canvas with super subtle repeating geometric dots */
+.chat-canvas-pattern {
+  background-color: #0b141a;
+  background-image:
+    radial-gradient(rgba(134, 150, 160, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(134, 150, 160, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Soft calm auth canvas */
+.auth-canvas-bg {
+  background-color: #0b141a;
+  background-image:
+    radial-gradient(ellipse 65% 50% at 50% 0%, rgba(0, 168, 132, 0.09), transparent 70%),
+    radial-gradient(rgba(134, 150, 160, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+}
+
+/* Soft matte scrollbar (WhatsApp / Discord feel) */
 ::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(134, 150, 160, 0.22);
   border-radius: 9999px;
-  transition: all 0.2s;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(134, 150, 160, 0.38);
 }
 
-/* Premium translucent glass panel style */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Calm matte surface card (NO harsh borders or sharp glows) */
 .glass-panel {
-  background: rgba(15, 23, 42, 0.35);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  background: #182229;
+  border: 1px solid rgba(134, 150, 160, 0.14);
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.45);
 }
 
-/* Glow utility effects */
-.glow-green {
-  box-shadow: 0 0 14px rgba(34, 197, 94, 0.35);
-}
-
-.glow-red {
-  box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
-}
-
-.glow-brand {
-  box-shadow: 0 0 16px rgba(59, 130, 246, 0.3);
-}
-
-/* Active presence pulse animation */
+/* Subtle presence pulse */
 @keyframes presencePulse {
   0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+    opacity: 1;
   }
   50% {
-    transform: scale(1.08);
-    box-shadow: 0 0 8px 2px rgba(34, 197, 94, 0.25);
+    opacity: 0.72;
   }
 }
 
 .animate-presence-pulse {
-  animation: presencePulse 2.5s infinite ease-in-out;
+  animation: presencePulse 2.6s infinite ease-in-out;
 }
 
-/* Keyframes for premium animations */
 @keyframes slideUp {
   0% {
     transform: translateY(8px);
@@ -83,7 +91,7 @@
 }
 
 .animate-slide-up {
-  animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slideUp 0.22s ease-out forwards;
 }
 
 @keyframes fadeIn {
@@ -96,6 +104,5 @@
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 0.18s ease-out forwards;
 }
-

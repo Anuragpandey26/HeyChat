@@ -49,50 +49,50 @@ export const StatusTray = () => {
 
   return (
     <>
-      <div className="px-4 py-3 bg-slate-900/40 border-b border-slate-800/80 flex items-center gap-4 select-none overflow-x-auto shrink-0 backdrop-blur-md">
+      <div className="px-5 py-2.5 bg-[#111b21] border-b border-[#222d34] flex items-center gap-4 select-none overflow-x-auto shrink-0 z-10">
 
         {/* ── My Status ── */}
-        <div className="flex flex-col items-center gap-1.5 flex-shrink-0">
+        <div className="flex flex-col items-center gap-1 flex-shrink-0">
           <div className="relative cursor-pointer group" onClick={handleMyStatusClick}>
 
-            {/* Gradient ring when statuses exist */}
+            {/* Calm emerald ring when statuses exist */}
             <div
               className={cn(
-                'w-12 h-12 rounded-full p-[2.5px] transition-all duration-200',
+                'w-12 h-12 rounded-full p-[2px] transition-all duration-150',
                 hasSelfStatuses
-                  ? 'bg-gradient-to-tr from-brand-500 via-purple-500 to-pink-500 shadow-[0_0_12px_rgba(99,102,241,0.4)]'
-                  : 'border-2 border-dashed border-slate-600 group-hover:border-slate-500'
+                  ? 'bg-[#00a884]'
+                  : 'border-2 border-dashed border-[#3b4a54] group-hover:border-[#00a884]/70'
               )}
             >
-              <div className="w-full h-full rounded-full bg-slate-900 flex items-center justify-center overflow-hidden border border-slate-950">
+              <div className="w-full h-full rounded-full bg-[#2a3942] flex items-center justify-center overflow-hidden border-2 border-[#111b21]">
                 {avatarUrl ? (
                   <img src={avatarUrl} alt="me" className="w-full h-full object-cover" />
                 ) : (
-                  <span className="text-xs font-black text-slate-300">{initials}</span>
+                  <span className="text-xs font-semibold text-[#e9edef]">{initials}</span>
                 )}
               </div>
             </div>
 
-            {/* "+" badge — always shows to add a new status */}
+            {/* "+" badge */}
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 setIsUploadOpen(true);
               }}
-              className="absolute -bottom-0.5 -right-0.5 w-5 h-5 bg-brand-600 hover:bg-brand-500 rounded-full flex items-center justify-center text-white border-2 border-slate-900 shadow transition-colors"
+              className="absolute -bottom-0.5 -right-0.5 w-5 h-5 bg-[#00a884] hover:bg-[#02ba92] rounded-full flex items-center justify-center text-[#0b141a] border-2 border-[#111b21] transition-colors"
               title="Post a status"
             >
               <Plus className="h-3 w-3 stroke-[3px]" />
             </button>
           </div>
 
-          <span className="text-[10px] font-semibold text-slate-400 whitespace-nowrap">
+          <span className="text-[11px] font-medium text-[#aebac1] whitespace-nowrap">
             {hasSelfStatuses ? `My Status (${selfStatuses.length})` : 'My Status'}
           </span>
         </div>
 
         {/* Vertical divider */}
-        <div className="w-px h-10 bg-slate-800 flex-shrink-0" />
+        <div className="w-px h-9 bg-[#222d34] flex-shrink-0" />
 
         {/* ── Contacts Statuses ── */}
         <div className="flex gap-4 overflow-x-auto pr-2 scrollbar-none">
@@ -112,13 +112,13 @@ export const StatusTray = () => {
                 >
                   <div
                     className={cn(
-                      'w-12 h-12 rounded-full p-[2.5px] transition-all duration-200 group-hover:scale-105',
+                      'w-12 h-12 rounded-full p-[2px] transition-transform duration-150 group-hover:scale-[1.03]',
                       hasUnread
-                        ? 'bg-gradient-to-tr from-brand-500 via-purple-500 to-pink-500 shadow-[0_0_10px_rgba(99,102,241,0.35)]'
-                        : 'bg-slate-705 border border-slate-700/50'
+                        ? 'bg-[#00a884]'
+                        : 'bg-[#374248]'
                     )}
                   >
-                    <div className="w-full h-full rounded-full bg-slate-900 flex items-center justify-center overflow-hidden border border-slate-950">
+                    <div className="w-full h-full rounded-full bg-[#2a3942] flex items-center justify-center overflow-hidden border-2 border-[#111b21]">
                       {feed.user.profilePictureUrl ? (
                         <img
                           src={feed.user.profilePictureUrl}
@@ -126,7 +126,7 @@ export const StatusTray = () => {
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <span className="text-xs font-black text-slate-350">
+                        <span className="text-xs font-semibold text-[#e9edef]">
                           {feed.user.fullName?.[0]?.toUpperCase()}
                         </span>
                       )}

@@ -62,16 +62,12 @@ export const ChatListItem = ({ chat, isActive, onClick }) => {
       <div
         onClick={onClick}
         className={cn(
-          "flex items-center gap-3 p-3.5 mx-2 my-1 rounded-xl cursor-pointer select-none transition-all duration-200 group relative border",
+          'flex items-center gap-3 px-3.5 py-2.5 mx-1.5 my-0.5 rounded-xl cursor-pointer select-none transition-colors duration-150 group relative',
           isActive
-            ? "bg-slate-800/75 border-slate-700/60 text-slate-100 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06),0_4px_12px_rgba(0,0,0,0.2)]"
-            : "hover:bg-slate-800/35 text-slate-300 hover:text-slate-200 border-transparent"
+            ? 'bg-[#2a3942] text-[#e9edef]'
+            : 'hover:bg-[#202c33] text-[#d1d7db]'
         )}
       >
-      {/* Left indicator accent */}
-      {isActive && (
-        <div className="absolute left-0 top-3 bottom-3 w-1 bg-gradient-to-b from-brand-500 to-blue-600 rounded-r-full" />
-      )}
 
       {/* Avatar with Presence Indicator */}
       <div className="relative flex-shrink-0">
@@ -79,51 +75,54 @@ export const ChatListItem = ({ chat, isActive, onClick }) => {
           <img
             src={avatarUrl}
             alt={name}
-            className="w-11 h-11 rounded-full object-cover border border-slate-850 group-hover:scale-105 transition-transform duration-200"
+            className="w-12 h-12 rounded-full object-cover"
           />
         ) : (
-          <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-slate-800 to-slate-850 border border-slate-700 flex items-center justify-center text-xs font-bold text-slate-300 group-hover:scale-105 transition-transform duration-200 shadow-inner">
-            {isGroup ? <Users className="h-5 w-5 text-slate-400" /> : initials}
+          <div className="w-12 h-12 rounded-full bg-[#2a3942] flex items-center justify-center text-sm font-semibold text-[#d1d7db]">
+            {isGroup ? <Users className="h-5 w-5 text-[#8696a0]" /> : initials}
           </div>
         )}
         
-        {/* Presence ring */}
+        {/* Calm online dot */}
         {isOnline && (
-          <span className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-slate-950 rounded-full animate-presence-pulse" />
+          <span className="absolute bottom-0.5 right-0.5 w-3 h-3 bg-[#00a884] border-2 border-[#111b21] rounded-full" />
         )}
       </div>
 
       {/* Message Info */}
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center justify-between mb-1">
-          <h4 className="text-sm font-semibold truncate text-slate-200 pr-1">
+      <div className="flex-1 min-w-0 text-left border-b border-[#222d34]/70 pb-2.5 -mb-2.5 group-last:border-b-0">
+        <div className="flex items-center justify-between mb-0.5">
+          <h4 className="text-[14.5px] font-medium truncate text-[#e9edef] pr-1">
             {name}
           </h4>
-          <span className="text-[10px] font-medium text-slate-500 whitespace-nowrap">
+          <span className={cn(
+            'text-[11px] whitespace-nowrap',
+            chat.unreadCount > 0 ? 'text-[#00a884] font-medium' : 'text-[#8696a0]'
+          )}>
             {chat.lastMessage ? formatMessageTime(chat.lastMessage.sentAt) : ''}
           </span>
         </div>
 
         <div className="flex items-center justify-between">
           {isTyping ? (
-            <p className="text-xs truncate text-emerald-400 font-bold animate-pulse">
+            <p className="text-[13px] truncate text-[#00a884] font-medium">
               {isGroup 
                 ? `${otherTypingUsers[0].fullName || otherTypingUsers[0].username || 'Someone'} is typing...` 
                 : 'typing...'}
             </p>
           ) : (
-            <p className="text-xs truncate text-slate-400 font-medium">
-              {chat.lastMessage ? lastMessageText : <span className="italic text-slate-500">No messages yet</span>}
+            <p className={cn('text-[13px] truncate', chat.unreadCount > 0 ? 'text-[#d1d7db]' : 'text-[#8696a0]')}>
+              {chat.lastMessage ? lastMessageText : <span className="italic">No messages yet</span>}
             </p>
           )}
 
           <div className="flex items-center gap-1.5 ml-2 relative">
             <div className="flex items-center gap-1.5 group-hover:opacity-0 transition-opacity duration-150">
               {chat.isPinned && (
-                <Pin className="h-3 w-3 text-brand-400 fill-brand-400 rotate-45" />
+                <Pin className="h-3.5 w-3.5 text-[#8696a0] fill-[#8696a0] rotate-45" />
               )}
               {chat.unreadCount > 0 && (
-                <span className="flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-extrabold text-white bg-brand-600 rounded-full">
+                <span className="flex items-center justify-center min-w-[20px] h-[20px] px-1.5 text-[11px] font-semibold text-[#0b141a] bg-[#00a884] rounded-full">
                   {chat.unreadCount}
                 </span>
               )}
@@ -134,7 +133,7 @@ export const ChatListItem = ({ chat, isActive, onClick }) => {
                 e.stopPropagation();
                 setIsDeleteOpen(true);
               }}
-              className="absolute right-0 top-1/2 -translate-y-1/2 p-1.5 bg-slate-900/90 border border-slate-850 hover:bg-red-950/40 hover:border-red-900 hover:text-red-400 text-slate-400 rounded-lg transition-all opacity-0 group-hover:opacity-100 scale-90 group-hover:scale-100"
+              className="absolute right-0 top-1/2 -translate-y-1/2 p-1.5 bg-[#202c33] hover:bg-rose-500/20 hover:text-rose-400 text-[#aebac1] rounded-full transition-all opacity-0 group-hover:opacity-100"
               title="Delete Chat"
             >
               <Trash2 className="h-3.5 w-3.5" />

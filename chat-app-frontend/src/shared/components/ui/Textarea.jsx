@@ -11,22 +11,22 @@ export const Textarea = React.forwardRef(({
   return (
     <div className="w-full flex flex-col gap-1.5">
       {label && (
-        <label className="text-xs font-semibold text-slate-400 select-none uppercase tracking-wider">
+        <label className="text-[11px] font-medium text-[#8696a0] select-none tracking-wide text-left">
           {label}
         </label>
       )}
       <textarea
         rows={rows}
         className={cn(
-          "w-full px-4 py-3 bg-slate-950/50 backdrop-blur-sm border border-slate-800 rounded-xl text-slate-100 text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed resize-none shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)]",
-          error ? "border-red-500/80 focus:ring-red-500/20 focus:border-red-500" : "hover:border-slate-700",
+          'w-full px-3.5 py-2.5 bg-[#2a3942] border border-transparent rounded-xl text-[#e9edef] text-sm placeholder:text-[#8696a0] focus:outline-none focus:ring-2 focus:ring-[#00a884]/35 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed resize-none',
+          error && 'ring-2 ring-rose-500/45',
           className
         )}
         ref={ref}
         {...props}
       />
       {error && (
-        <span className="text-xs text-red-500 font-medium">
+        <span className="text-xs text-rose-400 font-medium text-left">
           {error}
         </span>
       )}

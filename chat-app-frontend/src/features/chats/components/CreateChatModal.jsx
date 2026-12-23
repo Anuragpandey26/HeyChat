@@ -73,22 +73,26 @@ export const CreateChatModal = ({ isOpen, onClose }) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Start Conversation" size="md">
       {/* Tab Selectors */}
-      <div className="flex gap-2 mb-4 p-1 bg-slate-950 rounded-xl">
+      <div className="flex gap-1 mb-4 p-1 bg-[#111b21] rounded-xl">
         <button
           onClick={() => setActiveTab('private')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg transition-colors ${
-            activeTab === 'private' ? 'bg-slate-800 text-slate-100' : 'text-slate-400 hover:text-slate-200'
+          className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-medium rounded-lg transition-colors ${
+            activeTab === 'private'
+              ? 'bg-[#2a3942] text-[#e9edef]'
+              : 'text-[#8696a0] hover:text-[#e9edef]'
           }`}
         >
-          <User className="h-4 w-4" /> Direct Message
+          <User className="h-3.5 w-3.5" /> Direct Message
         </button>
         <button
           onClick={() => setActiveTab('group')}
-          className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg transition-colors ${
-            activeTab === 'group' ? 'bg-slate-800 text-slate-100' : 'text-slate-400 hover:text-slate-200'
+          className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-medium rounded-lg transition-colors ${
+            activeTab === 'group'
+              ? 'bg-[#2a3942] text-[#e9edef]'
+              : 'text-[#8696a0] hover:text-[#e9edef]'
           }`}
         >
-          <Users className="h-4 w-4" /> Group Chat
+          <Users className="h-3.5 w-3.5" /> Group Chat
         </button>
       </div>
 

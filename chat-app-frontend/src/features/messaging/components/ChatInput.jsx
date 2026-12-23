@@ -589,7 +589,7 @@ export const ChatInput = ({ chatId, chatType, recipientPublicKey }) => {
   }
 
   return (
-    <div className="p-3 bg-slate-900/40 border-t border-slate-800/80 flex flex-col gap-2 relative backdrop-blur-md">
+    <div className="px-4 py-2.5 bg-[#202c33] flex flex-col gap-2 relative z-10">
       {/* Mentions autocomplete dropdown */}
       {mentionQuery !== null && filteredMembers.length > 0 && (
         <div className="absolute bottom-full left-14 w-80 mb-3 bg-slate-900/90 border border-white/5 rounded-2xl shadow-2xl overflow-hidden flex flex-col z-50 animate-fade-in max-h-60 overflow-y-auto backdrop-blur-xl hover:border-white/10 transition-all duration-300">
@@ -726,8 +726,8 @@ export const ChatInput = ({ chatId, chatType, recipientPublicKey }) => {
               onClick={() => setShowAttachMenu(!showAttachMenu)}
               disabled={isUploading || isRestricted}
               className={cn(
-                "p-2.5 bg-slate-905/40 hover:bg-slate-800/80 rounded-xl text-slate-400 hover:text-slate-200 transition-colors border border-slate-800 disabled:opacity-50 disabled:cursor-not-allowed",
-                showAttachMenu && "bg-slate-800 text-slate-100 border-slate-700"
+                'p-2.5 bg-transparent hover:bg-[#2a3942] rounded-full text-[#8696a0] hover:text-[#e9edef] transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
+                showAttachMenu && 'bg-[#2a3942] text-[#e9edef]'
               )}
               title="Attach File (Images/PDFs/Videos)"
             >
@@ -735,29 +735,29 @@ export const ChatInput = ({ chatId, chatType, recipientPublicKey }) => {
             </button>
             
             {showAttachMenu && (
-              <div className="absolute bottom-14 left-0 w-48 bg-slate-950/95 border border-slate-850 rounded-2xl p-2 shadow-2xl flex flex-col gap-1 z-50 animate-fade-in backdrop-blur-xl">
+              <div className="absolute bottom-14 left-0 w-52 bg-[#233138] rounded-2xl p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.45)] flex flex-col gap-0.5 z-50 animate-fade-in">
                 <button
                   type="button"
                   onClick={() => triggerFileSelect('document')}
-                  className="flex items-center gap-3 px-3.5 py-2.5 hover:bg-slate-900 rounded-xl text-xs font-semibold text-slate-300 hover:text-slate-100 text-left transition-colors"
+                  className="flex items-center gap-3 px-3 py-2.5 hover:bg-[#2a3942] rounded-xl text-xs font-medium text-[#e9edef] text-left transition-colors"
                 >
-                  <span className="p-1.5 bg-indigo-950/40 border border-indigo-900/40 text-indigo-400 rounded-lg text-xs leading-none">📄</span>
+                  <span className="p-1.5 bg-[#2a3942] rounded-lg text-xs leading-none">📄</span>
                   Document (PDF)
                 </button>
                 <button
                   type="button"
                   onClick={() => triggerFileSelect('image')}
-                  className="flex items-center gap-3 px-3.5 py-2.5 hover:bg-slate-900 rounded-xl text-xs font-semibold text-slate-300 hover:text-slate-100 text-left transition-colors"
+                  className="flex items-center gap-3 px-3 py-2.5 hover:bg-[#2a3942] rounded-xl text-xs font-medium text-[#e9edef] text-left transition-colors"
                 >
-                  <span className="p-1.5 bg-sky-950/40 border border-sky-900/40 text-sky-400 rounded-lg text-xs leading-none">🖼️</span>
+                  <span className="p-1.5 bg-[#2a3942] rounded-lg text-xs leading-none">🖼️</span>
                   Photo (Images)
                 </button>
                 <button
                   type="button"
                   onClick={() => triggerFileSelect('video')}
-                  className="flex items-center gap-3 px-3.5 py-2.5 hover:bg-slate-900 rounded-xl text-xs font-semibold text-slate-300 hover:text-slate-100 text-left transition-colors"
+                  className="flex items-center gap-3 px-3 py-2.5 hover:bg-[#2a3942] rounded-xl text-xs font-medium text-[#e9edef] text-left transition-colors"
                 >
-                  <span className="p-1.5 bg-pink-950/40 border border-pink-900/40 text-pink-400 rounded-lg text-xs leading-none">🎥</span>
+                  <span className="p-1.5 bg-[#2a3942] rounded-lg text-xs leading-none">🎥</span>
                   Video (Videos)
                 </button>
               </div>
@@ -776,21 +776,21 @@ export const ChatInput = ({ chatId, chatType, recipientPublicKey }) => {
             type="button"
             onClick={() => setIsPollOpen(true)}
             disabled={isUploading || isRestricted}
-            className="p-2.5 bg-slate-905/40 hover:bg-slate-800/80 rounded-xl text-slate-400 hover:text-slate-200 transition-colors border border-slate-800 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="p-2.5 bg-transparent hover:bg-[#2a3942] rounded-full text-[#8696a0] hover:text-[#e9edef] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             title="Create Opinion Poll"
           >
             <BarChart2 className="h-5 w-5" />
           </button>
 
-          {/* Text Input area */}
+          {/* Text Input pill (WhatsApp style) */}
           <input
             type="text"
-            placeholder={isRestricted ? "Only administrators can send messages" : (isUploading ? "Uploading encrypted attachment..." : "Type message securely...")}
+            placeholder={isRestricted ? "Only administrators can send messages" : (isUploading ? "Uploading attachment..." : "Type a message")}
             value={text}
             onChange={handleTextChange}
             onKeyDown={handleKeyDown}
             disabled={isUploading || isRestricted}
-            className="flex-1 px-4.5 py-3 bg-slate-950/45 border border-slate-800 rounded-xl text-slate-100 placeholder:text-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all disabled:opacity-50 shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)]"
+            className="flex-1 px-4 py-2.5 bg-[#2a3942] rounded-full text-[#e9edef] placeholder:text-[#8696a0] text-sm focus:outline-none focus:ring-1 focus:ring-[#00a884]/45 transition-all disabled:opacity-50 border-none"
           />
 
           {/* Submit / Record */}
@@ -798,20 +798,20 @@ export const ChatInput = ({ chatId, chatType, recipientPublicKey }) => {
             <button
               type="submit"
               disabled={isUploading || isRestricted}
-              className="p-3 bg-gradient-to-tr from-brand-600 to-blue-500 hover:from-brand-500 hover:to-blue-400 active:scale-95 text-white rounded-xl shadow-[0_4px_16px_rgba(37,99,235,0.25)] transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 animate-fade-in"
+              className="p-2.5 bg-[#00a884] hover:bg-[#02ba92] active:scale-95 text-[#0b141a] rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 animate-fade-in"
               title="Send Message"
             >
-              <Send className="h-4 w-4" />
+              <Send className="h-4.5 w-4.5" />
             </button>
           ) : (
             <button
               type="button"
               onClick={startRecording}
               disabled={isUploading || isRestricted}
-              className="p-3 bg-slate-800 hover:bg-slate-750 border border-slate-700/60 active:scale-95 text-slate-300 hover:text-slate-100 rounded-xl transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed animate-fade-in"
+              className="p-2.5 bg-transparent hover:bg-[#2a3942] active:scale-95 text-[#8696a0] hover:text-[#e9edef] rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed animate-fade-in"
               title="Record Voice Message"
             >
-              <Mic className="h-4 w-4" />
+              <Mic className="h-5 w-5" />
             </button>
           )}
         </form>

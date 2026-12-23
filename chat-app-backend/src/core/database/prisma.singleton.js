@@ -6,22 +6,47 @@ import { env } from '../config/env.config.js';
 const { PrismaClient } = pkgClient;
 const { Pool } = pg;
 
-let prisma;
+const createPool = () => {
+  const instance = new Pool({
+    connectionString: env.DATABASE_URL,
+    max: env.PG_POOL_MAX,
+    min: env.PG_POOL_MIN,
+    idleTimeoutMillis: env.PG_IDLE_TIMEOUT_MS,
+    connectionTimeoutMillis: env.PG_CONNECTION_TIMEOUT_MS,
+    maxLifetimeSeconds: env.PG_MAX_LIFETIME_SECONDS,
+    application_name: 'heychat-backend',
+  });
 
-const createPrismaClient = () => {
-  const pool = new Pool({ connectionString: env.DATABASE_URL });
-  const adapter = new PrismaPg(pool);
+  // Prevent unhandled pool errors from crashing the Node process
+  instance.on('error', (err) => {
+    console.error('[PostgreSQL Pool] Unexpected idle client error:', err.message);
+  });
+
+  return instance;
+};
+
+const createPrismaClient = (pgPool) => {
+  const adapter = new PrismaPg(pgPool);
   return new PrismaClient({ adapter });
 };
 
+let pool;
+let prisma;
+
 if (env.NODE_ENV === 'production') {
-  prisma = createPrismaClient();
+  pool = createPool();
+  prisma = createPrismaClient(pool);
 } else {
-  // In development, avoid creating a new PrismaClient connection pool on reload
-  if (!global.prisma) {
-    global.prisma = createPrismaClient();
+  // Reuse the same pool and PrismaClient across nodemon/HMR reloads
+  if (!global.__pgPool) {
+    global.__pgPool = createPool();
   }
+  if (!global.prisma) {
+    global.prisma = createPrismaClient(global.__pgPool);
+  }
+  pool = global.__pgPool;
   prisma = global.prisma;
 }
 
+export { pool };
 export default prisma;

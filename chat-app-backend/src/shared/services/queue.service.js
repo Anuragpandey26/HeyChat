@@ -1,118 +1,162 @@
-import prisma from '../../core/database/prisma.singleton.js';
+import { PgBoss } from 'pg-boss';
+import { env } from '../../core/config/env.config.js';
 
 class QueueService {
   constructor() {
-    this.isWorking = false;
-    this.intervalId = null;
+    this.boss = null;
+    this.isStarted = false;
     this.handlers = new Map();
+    this.ensuredQueues = new Set();
+    this.pendingSchedules = [];
   }
 
-  registerHandler(queueName, handler) {
-    this.handlers.set(queueName, handler);
+  _createBoss() {
+    // Prefer DIRECT_URL (session/direct connection) for pg-boss advisory locks & migrations
+    const connectionString = env.DIRECT_URL || env.DATABASE_URL;
+
+    const boss = new PgBoss({
+      connectionString,
+      schema: env.PG_BOSS_SCHEMA,
+      max: env.PG_BOSS_POOL_MAX,
+      application_name: 'heychat-pg-boss',
+      deleteAfterSeconds: 60 * 60 * 24 * 7, // Retain completed jobs for 7 days
+      maintenanceIntervalSeconds: 60,
+      monitorIntervalSeconds: 60,
+    });
+
+    boss.on('error', (err) => {
+      console.error('[pg-boss] Worker error:', err);
+    });
+
+    boss.on('warning', (warning) => {
+      console.warn('[pg-boss] Warning:', warning);
+    });
+
+    return boss;
   }
 
-  async addJob(queueName, payload, runAt = new Date(), maxAttempts = 3) {
-    try {
-      const job = await prisma.jobQueue.create({
-        data: {
-          queueName,
-          payload: JSON.stringify(payload),
-          runAt,
-          maxAttempts,
-        },
+  async _ensureQueue(queueName, options = {}) {
+    if (!this.boss || this.ensuredQueues.has(queueName)) return;
+    await this.boss.createQueue(queueName, {
+      retryLimit: 3,
+      retryDelay: 30,
+      retryBackoff: true,
+      expireInSeconds: 60 * 5,
+      ...options,
+    });
+    this.ensuredQueues.add(queueName);
+  }
+
+  /**
+   * Register a job handler. Can be called before or after start().
+   */
+  registerHandler(queueName, handler, options = {}) {
+    this.handlers.set(queueName, { handler, options });
+
+    if (this.isStarted && this.boss) {
+      this._attachWorker(queueName, handler, options).catch((err) => {
+        console.error(`[pg-boss] Failed to attach worker for "${queueName}":`, err);
       });
-      return job.id;
+    }
+  }
+
+  async _attachWorker(queueName, handler, options = {}) {
+    await this._ensureQueue(queueName, options.queueOptions);
+
+    await this.boss.work(
+      queueName,
+      {
+        batchSize: options.batchSize ?? 1,
+        pollingIntervalSeconds: options.pollingIntervalSeconds ?? 5,
+      },
+      async (jobs) => {
+        for (const job of jobs) {
+          console.log(`[pg-boss] Processing job ${job.id} (${queueName})`);
+          await handler(job.data, job);
+          console.log(`[pg-boss] Completed job ${job.id} (${queueName})`);
+        }
+      }
+    );
+  }
+
+  /**
+   * Enqueue a job with optional delayed execution and retry limit.
+   * Keeps backward compatibility with the existing addJob(queueName, payload, runAt, maxAttempts) signature.
+   */
+  async addJob(queueName, payload = {}, runAt = null, maxAttempts = 3) {
+    if (!this.isStarted || !this.boss) {
+      console.error(`[pg-boss] Queue service not started; cannot enqueue "${queueName}"`);
+      return null;
+    }
+
+    try {
+      await this._ensureQueue(queueName);
+
+      const sendOptions = {
+        retryLimit: maxAttempts,
+        retryBackoff: true,
+        retryDelay: 30,
+      };
+
+      // Schedule for future execution if runAt is in the future
+      if (runAt instanceof Date && runAt.getTime() > Date.now()) {
+        sendOptions.startAfter = runAt;
+      }
+
+      const jobId = await this.boss.send(queueName, payload, sendOptions);
+      return jobId;
     } catch (err) {
-      console.error(`Failed to add job to queue ${queueName}:`, err);
+      console.error(`[pg-boss] Failed to enqueue job on "${queueName}":`, err);
       return null;
     }
   }
 
-  start(pollIntervalMs = 5000) {
-    if (this.intervalId) return;
+  /**
+   * Register a recurring cron schedule (e.g. '0 3 * * *' for daily at 3 AM).
+   */
+  async schedule(queueName, cron, payload = {}, options = {}) {
+    if (!this.isStarted || !this.boss) {
+      this.pendingSchedules.push({ queueName, cron, payload, options });
+      return;
+    }
 
-    this.isWorking = true;
-    console.log('Custom PostgreSQL Queue Worker started...');
-
-    const processNextJob = async () => {
-      if (!this.isWorking) return;
-      let activeJob = null;
-
-      try {
-        const jobs = await prisma.$queryRaw`
-          UPDATE "JobQueue"
-          SET status = 'PROCESSING', "lockedAt" = NOW(), attempts = attempts + 1
-          WHERE id = (
-            SELECT id FROM "JobQueue"
-            WHERE status = 'PENDING' AND "runAt" <= NOW()
-            ORDER BY "runAt" ASC
-            LIMIT 1
-            FOR UPDATE SKIP LOCKED
-          )
-          RETURNING *;
-        `;
-
-        if (!jobs || jobs.length === 0) {
-          if (this.isWorking) {
-            this.intervalId = setTimeout(processNextJob, pollIntervalMs);
-          }
-          return;
-        }
-
-        activeJob = jobs[0];
-        console.log(`[Queue Worker] Processing job ${activeJob.id} for queue: ${activeJob.queueName}`);
-
-        const handler = this.handlers.get(activeJob.queueName);
-        if (!handler) {
-          throw new Error(`No handler registered for queue: ${activeJob.queueName}`);
-        }
-
-        const parsedPayload = JSON.parse(activeJob.payload);
-        await handler(parsedPayload);
-
-        await prisma.jobQueue.update({
-          where: { id: activeJob.id },
-          data: {
-            status: 'COMPLETED',
-            lockedAt: null,
-          },
-        });
-        console.log(`[Queue Worker] Job ${activeJob.id} completed successfully`);
-
-      } catch (err) {
-        console.error(`[Queue Worker] Error processing job:`, err);
-
-        if (activeJob) {
-          const isFailedPermanently = activeJob.attempts >= activeJob.maxAttempts;
-          await prisma.jobQueue.update({
-            where: { id: activeJob.id },
-            data: {
-              status: isFailedPermanently ? 'FAILED' : 'PENDING',
-              error: err.message || JSON.stringify(err),
-              lockedAt: null,
-              runAt: isFailedPermanently
-                ? activeJob.runAt
-                : new Date(Date.now() + activeJob.attempts * 60 * 1000), // linear retry backoff
-            },
-          }).catch((e) => console.error('Failed to update errored job status:', e));
-        }
-      }
-
-      if (this.isWorking) {
-        this.intervalId = setTimeout(processNextJob, 200);
-      }
-    };
-
-    this.intervalId = setTimeout(processNextJob, pollIntervalMs);
+    await this._ensureQueue(queueName);
+    await this.boss.schedule(queueName, cron, payload, options);
   }
 
-  stop() {
-    this.isWorking = false;
-    if (this.intervalId) {
-      clearTimeout(this.intervalId);
-      this.intervalId = null;
+  async start() {
+    if (this.isStarted) return;
+
+    this.boss = this._createBoss();
+    await this.boss.start();
+    this.isStarted = true;
+    console.log(`[pg-boss] Queue worker started (schema: "${env.PG_BOSS_SCHEMA}", pool max: ${env.PG_BOSS_POOL_MAX})`);
+
+    // Attach all registered handlers
+    for (const [queueName, { handler, options }] of this.handlers.entries()) {
+      await this._attachWorker(queueName, handler, options);
     }
-    console.log('Custom PostgreSQL Queue Worker stopped.');
+
+    // Apply any schedules registered before start()
+    for (const { queueName, cron, payload, options } of this.pendingSchedules) {
+      await this.schedule(queueName, cron, payload, options);
+    }
+    this.pendingSchedules = [];
+  }
+
+  async stop() {
+    if (!this.boss || !this.isStarted) return;
+
+    try {
+      await this.boss.stop({ graceful: true, timeout: 15000 });
+      console.log('[pg-boss] Queue worker stopped gracefully.');
+    } catch (err) {
+      console.error('[pg-boss] Error during graceful stop:', err);
+    } finally {
+      this.isStarted = false;
+      this.ensuredQueues.clear();
+      this.boss = null;
+    }
   }
 }
 
